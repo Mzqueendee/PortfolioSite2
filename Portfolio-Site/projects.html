@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Projects</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header id="header">
@@ -21,21 +22,37 @@
 
     <main>
 
+        <section class="welcome">
+            <h2>Project Filter</h2>
+
+            <button class="filter-btn" data-category="all">
+                Show All
+            </button>
+
+            <button class="filter-btn" data-category="school">
+                School Projects
+            </button>
+
+            <button class="filter-btn" data-category="web">
+                Web Projects
+            </button>
+        </section>
+
         <section class="projects-grid">
 
-            <div class="card">
+            <div class="card project" data-category="school">
                 <h2>Project 1</h2>
 
                 <p>
-                    Information about Project 1 goes here.
+                    A school project demonstrating HTML and CSS skills.
                 </p>
             </div>
 
-            <div class="card">
+            <div class="card project" data-category="web">
                 <h2>Project 2</h2>
 
                 <p>
-                    Information about Project 2 goes here.
+                    A web development project using responsive design.
                 </p>
             </div>
 
@@ -47,5 +64,8 @@
         <p>&copy; 2026 Danielle Rowe</p>
     </footer>
 
+    <script src="script.js"></script>
+
 </body>
+
 </html>

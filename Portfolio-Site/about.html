@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About/Contact</title>
-
+    <title>About / Contact</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header id="header">
@@ -22,19 +23,35 @@
     <main>
 
         <section class="card">
-            <h2>About Me Information</h2>
+            <h2>About Me</h2>
 
             <p>
-                My name is Danielle Rowe. This portfolio website was created to
-                showcase my projects and demonstrate my web development skills.
+                My name is Danielle Rowe.
+                This portfolio website showcases my projects
+                and demonstrates my web development skills.
             </p>
         </section>
 
         <section class="card">
-            <h2>Contact Information</h2>
+            <h2>Contact Me</h2>
 
-            <p>Email: drowe21517@gmail.com</p>
-            <p>Phone: (555) 555-5555</p>
+            <form id="contact-form" novalidate>
+
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name">
+                <span class="error" id="name-error"></span>
+
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email">
+                <span class="error" id="email-error"></span>
+
+                <label for="message">Message *</label>
+                <textarea id="message" name="message"></textarea>
+                <span class="error" id="message-error"></span>
+
+                <button type="submit">Send Message</button>
+
+            </form>
         </section>
 
     </main>
@@ -43,5 +60,8 @@
         <p>&copy; 2026 Danielle Rowe</p>
     </footer>
 
+    <script src="script.js"></script>
+
 </body>
+
 </html>
