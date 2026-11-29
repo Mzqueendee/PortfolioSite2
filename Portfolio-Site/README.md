@@ -1,26 +1,26 @@
 # Portfolio Website
 
-Welcome to my personal portfolio website! This site showcases my skills, projects, and professional background as a web developer.
+Welcome to my personal portfolio website. This site showcases my skills, projects, and professional interests in web development.
 
-## Live Website
+## Live Site
 
-View the live site here:
+Visit the portfolio here:
 
-🔗 https://mzqueendee.github.io/PortfolioSite2/
+https://mzqueendee.github.io/PortfolioSite2/
 
-## About
+## About the Project
 
-This portfolio website was created to highlight my experience, technical skills, and completed projects. The site provides visitors with an overview of my work and offers ways to connect with me professionally.
+This portfolio was created to demonstrate my knowledge of HTML, CSS, JavaScript, Git, and GitHub Pages. It serves as a central location for displaying my work, technical skills, and accomplishments.
 
 ## Features
 
-- Responsive design for desktop, tablet, and mobile devices
-- Professional homepage and introduction
-- Skills and technologies section
+- Responsive design
+- Professional portfolio layout
 - Project showcase
+- Skills section
+- About Me section
 - Contact information
-- Easy-to-navigate layout
-- Clean and modern user interface
+- Mobile-friendly navigation
 
 ## Technologies Used
 
@@ -28,51 +28,44 @@ This portfolio website was created to highlight my experience, technical skills,
 - CSS3
 - JavaScript
 - Git
+- GitHub
 - GitHub Pages
 
 ## Project Structure
 
 ```text
 PortfolioSite2/
-│
 ├── index.html
 ├── styles.css
 ├── script.js
-├── images/
 └── README.md
 ```
 
-## Learning Objectives
+## What I Learned
 
-This project demonstrates:
+Through this project, I practiced:
 
-- Semantic HTML structure
-- Responsive web design
+- Semantic HTML
 - CSS styling and layouts
+- Responsive web design
 - JavaScript interactivity
-- Version control using Git and GitHub
-- Website deployment with GitHub Pages
+- Version control with Git
+- Deploying websites with GitHub Pages
 
 ## Future Improvements
 
 - Add additional projects
-- Enhance animations and transitions
-- Expand accessibility features
-- Add a downloadable resume
-- Integrate a contact form
+- Improve accessibility
+- Add animations and transitions
+- Include a downloadable resume
+- Add a contact form
 
 ## Author
 
-**Danielle Rowe**
+Danielle Rowe
 
-GitHub Profile:
-https://github.com/Mzqueendee
+GitHub: https://github.com/Mzqueendee
 
 ## Repository
 
-GitHub Repository:
 https://github.com/Mzqueendee/PortfolioSite2
-
-## License
-
-This project is for educational and professional portfolio purposes.
