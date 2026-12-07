@@ -1,90 +1,69 @@
-// PROJECT FILTER
+const form = document.getElementById("contact-form");
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projects = document.querySelectorAll(".project");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const messageInput = document.getElementById("message");
 
-if (filterButtons.length > 0) {
-    filterButtons.forEach(button => {
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-        button.addEventListener("click", () => {
+    document.getElementById("name-error").textContent = "";
+    document.getElementById("email-error").textContent = "";
+    document.getElementById("phone-error").textContent = "";
+    document.getElementById("message-error").textContent = "";
 
-            const category = button.dataset.category;
+    let valid = true;
 
-            projects.forEach(project => {
+    if (nameInput.value.trim() === "") {
+        document.getElementById("name-error").textContent =
+            "Name is required.";
+        valid = false;
+    }
 
-                if (
-                    category === "all" ||
-                    project.dataset.category === category
-                ) {
-                    project.style.display = "block";
-                } else {
-                    project.style.display = "none";
-                }
+    if (emailInput.value.trim() === "") {
+        document.getElementById("email-error").textContent =
+            "Email is required.";
+        valid = false;
+    } else if (!emailInput.value.includes("@")) {
+        document.getElementById("email-error").textContent =
+            "Please enter a valid email address.";
+        valid = false;
+    }
 
-            });
+    if (phoneInput.value.trim() === "") {
+        document.getElementById("phone-error").textContent =
+            "Phone number is required.";
+        valid = false;
+    }
 
+    if (messageInput.value.trim() === "") {
+        document.getElementById("message-error").textContent =
+            "Message is required.";
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    fetch(
+        `https://api.agify.io/?name=${encodeURIComponent(nameInput.value)}`
+    )
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("API request failed.");
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById("api-result").innerHTML =
+                `<p>Fun Fact: People named ${data.name} have an estimated age of ${data.age}.</p>`;
+        })
+        .catch(error => {
+            document.getElementById("api-result").textContent =
+                error.message;
         });
+});
 
-    });
-}
-
-
-// CONTACT FORM VALIDATION
-
-const form = document.querySelector("#contact-form");
-
-if (form) {
-
-    const nameField = document.querySelector("#name");
-    const emailField = document.querySelector("#email");
-    const messageField = document.querySelector("#message");
-
-    form.addEventListener("submit", function (event) {
-
-        let valid = true;
-
-        document.querySelector("#name-error").textContent = "";
-        document.querySelector("#email-error").textContent = "";
-        document.querySelector("#message-error").textContent = "";
-
-        if (nameField.value.trim() === "") {
-            document.querySelector("#name-error").textContent =
-                "Name is required.";
-            valid = false;
-        }
-
-        if (emailField.value.trim() === "") {
-            document.querySelector("#email-error").textContent =
-                "Email is required.";
-            valid = false;
-        }
-
-        if (messageField.value.trim() === "") {
-            document.querySelector("#message-error").textContent =
-                "Message is required.";
-            valid = false;
-        }
-
-        if (!valid) {
-            event.preventDefault();
-        }
-    });
-
-    nameField.addEventListener("input", function () {
-        if (nameField.value.trim() !== "") {
-            document.querySelector("#name-error").textContent = "";
-        }
-    });
-
-    emailField.addEventListener("input", function () {
-        if (emailField.value.trim() !== "") {
-            document.querySelector("#email-error").textContent = "";
-        }
-    });
-
-    messageField.addEventListener("input", function () {
-        if (messageField.value.trim() !== "") {
-            document.querySelector("#message-error").textContent = "";
-        }
-    });
-}
+emailInput.addEventListener("input", function () {
+    document.getElementById("email-error").textContent = "";
+});

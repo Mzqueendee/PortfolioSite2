@@ -145,3 +145,14 @@ textarea {
     border: 1px solid #ccc;
     border-radius: 5px;
 }
+
+.error {
+    color: red;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#api-result {
+    margin-top: 15px;
+    color: green;
+}
