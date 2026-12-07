@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validated Form</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 20px auto;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 15px;
+  }
+
+  .error {
+    color: red;
+    margin-top: 5px;
+  }
+
+  .success {
+    color: green;
+    margin-top: 15px;
+  }
+
+  #apiResult {
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+  <label for="fullName">Full Name</label>
+  <input type="text" id="fullName" required>
+
+  <label for="email">Email</label>
+  <input type="email" id="email" required>
+
+  <label for="phone">Phone Number</label>
+  <input type="tel" id="phone" required>
+
+  <label for="city">City</label>
+  <input type="text" id="city" required>
+
+  <div id="errorMsg" class="error"></div>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+<div id="apiResult"></div>
+
+<script>
+const form = document.getElementById('myForm');
+const errorMsg = document.getElementById('errorMsg');
+const emailField = document.getElementById('email');
+const apiResult = document.getElementById('apiResult');
+
+form.addEventListener('submit', function(event) {
+  event.preventDefault(); // Prevent form submission
+
+  errorMsg.textContent = '';
+
+  const name = document.getElementById('fullName').value.trim();
+  const email = emailField.value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const city = document.getElementById('city').value.trim();
+
+  // Empty field validation
+  if (!name || !email || !phone || !city) {
+    errorMsg.textContent = 'Please complete all required fields.';
+    return;
+  }
+
+  // Email format validation
+  if (!email.includes('@')) {
+    errorMsg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+
+  // Bonus: Fetch data from a free public API
+  fetch('https://api.agify.io/?name=' + encodeURIComponent(name))
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('API request failed');
+      }
+      return response.json();
+    })
+    .then(data => {
+      apiResult.innerHTML =
+        `<p class="success">
+        Form submitted successfully! Estimated age for ${data.name}: ${data.age}
+        </p>`;
+    })
+    .catch(error => {
+      apiResult.innerHTML =
+        `<p class="error">Error loading API data: ${error.message}</p>`;
+    });
+});
+
+// Clear email error when user starts correcting input
+emailField.addEventListener('input', function() {
+  if (errorMsg.textContent.includes('email')) {
+    errorMsg.textContent = '';
+  }
+});
+</script>
+
+</body>
+</html>
