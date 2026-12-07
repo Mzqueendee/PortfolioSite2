@@ -1,29 +1,78 @@
-<section class="card">
+<!DOCTYPE html>
+<html lang="en">
 
-    <h2>Contact Me</h2>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About / Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <form id="contact-form" novalidate>
+<body>
 
-        <label for="name">Name *</label>
-        <input type="text" id="name" name="name">
-        <span class="error" id="name-error"></span>
+    <header id="header">
+        <h1>About Me</h1>
 
-        <label for="email">Email *</label>
-        <input type="email" id="email" name="email">
-        <span class="error" id="email-error"></span>
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="about.html">About/Contact</a>
+        </nav>
+    </header>
 
-        <label for="phone">Phone Number *</label>
-        <input type="tel" id="phone" name="phone">
-        <span class="error" id="phone-error"></span>
+    <main>
 
-        <label for="message">Message *</label>
-        <textarea id="message" name="message"></textarea>
-        <span class="error" id="message-error"></span>
+        <section class="welcome">
+            <h2>About Me</h2>
 
-        <button type="submit">Send Message</button>
+            <p>
+                My name is Danielle Rowe. This portfolio website showcases my
+                projects and demonstrates my web development skills. I enjoy
+                learning new technologies and building responsive websites that
+                provide a positive user experience.
+            </p>
+        </section>
 
-    </form>
+        <section class="featured">
+            <div class="card">
 
-    <div id="api-result"></div>
+                <h2>Contact Me</h2>
 
-</section>
+                <form id="contact-form" novalidate>
+
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name">
+                    <span class="error" id="name-error"></span>
+
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email">
+                    <span class="error" id="email-error"></span>
+
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone">
+                    <span class="error" id="phone-error"></span>
+
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message"></textarea>
+                    <span class="error" id="message-error"></span>
+
+                    <button type="submit">Send Message</button>
+
+                </form>
+
+                <div id="api-result"></div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Danielle Rowe</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
